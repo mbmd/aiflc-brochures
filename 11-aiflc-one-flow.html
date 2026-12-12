@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIFLC: One Flow</title>
+<link rel="stylesheet" href="assets/brochure.css">
+<script src="assets/view.js" data-host=".nav"></script>
+<script src="assets/zoom.js"></script>
+<script src="assets/nav.js"></script>
+<!-- View 04: flow between fields, value first. Audience: any leader who answers for strategy, architecture or delivery
+     (a business owner, an SME, an executive, a manager at any level), at the moment of asking whether plans made in one
+     field will still hold in the next. Side 1 = what this gives you; side 2 = why you can trust it works.
+     Mechanics (interface and bindings files, kinds of result and their versions, marker files, the five checks in full)
+     live in the technical appendix, view 15. Every fact is traced in README.md; nothing here is a measured result.
+     Statements and figures: AIFLC Catalogue, as of 2026-11-24; every figure checked again against AIFLC's files on 2026-12-09 (README). -->
+<style>
+  .net .nd { font: 650 11px "Segoe UI", system-ui, Arial, sans-serif; fill: #ffffff; }
+  .net .nc { font: 400 9.5px "Segoe UI", system-ui, Arial, sans-serif; fill: #ffffff; opacity: 0.92; }
+  .net .ef { stroke: #111318; stroke-width: 1.4; opacity: 0.85; }
+  .net .el { stroke: #6b6f7a; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .net .badge circle { fill: #ffffff; stroke: #111318; stroke-width: 1; }
+  .net .badge text { font: 700 9.5px "Segoe UI", system-ui, Arial, sans-serif; fill: #111318; }
+  .net .lg { font: 400 9.5px "Segoe UI", system-ui, Arial, sans-serif; fill: #6b6f7a; }
+  .net .lgb { font: 700 9px "Segoe UI", system-ui, Arial, sans-serif; fill: #6b6f7a; letter-spacing: 0.14em; }
+  .kv.out td:first-child { width: 52mm; font-weight: 600; }
+  .figure.narrow svg { width: 76%; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="AIFLC brochures"><a class="nav-home" href="index.html">AIFLC<span>Brochures</span></a><div class="nav-views"><a href="00-aiflc-what-it-does-for-you.html">Value</a><a href="01-aiflc-for-the-founder-or-owner.html">Founder</a><a href="02-aiflc-for-the-executive.html">Executive</a><a href="03-aiflc-for-the-head-of-a-group.html">Group</a><a href="04-aiflc-for-leaders-answerable-to-a-board.html">Board</a><a href="05-aiflc-for-the-architecture-or-it-lead.html">Architecture</a><a href="06-aiflc-for-the-adviser-or-consultancy.html">Adviser</a><a href="07-aiflc-ai-in-the-business.html">AI age</a><a href="08-aiflc-one-system.html">System</a><a href="09-aiflc-built-to-be-trusted.html">Trust</a><a href="10-aiflc-the-method.html">Method</a><a href="11-aiflc-one-flow.html" aria-current="page">Flow</a><a href="12-aiflc-industry-knowledge.html">Knowledge</a><a href="13-aiflc-in-operation.html">Operation</a><a href="14-aiflc-growth.html">Growth</a><a href="15-aiflc-technical-appendix.html">Technical</a></div><div class="nav-step"><a href="10-aiflc-the-method.html" rel="prev">&larr; Method</a><a href="12-aiflc-industry-knowledge.html" rel="next">Knowledge &rarr;</a></div></nav>
+
+
+<!-- ============ SIDE 1 ============ -->
+<section class="sheet">
+  <div class="brand-bar"></div>
+  <header class="cover">
+    <svg class="arcs" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="0.8"><circle cx="200" cy="0" r="40"/><circle cx="200" cy="0" r="70"/><circle cx="200" cy="0" r="100"/><circle cx="200" cy="0" r="130"/><circle cx="200" cy="0" r="160"/><circle cx="200" cy="0" r="190"/></g></svg>
+    <div class="topline"><span class="wordmark">AIFLC<span>AI Full Life Cycle</span></span><span class="badge">View · Flow</span></div>
+    <h1>Plans that line up, <em>from strategy to projects.</em></h1>
+    <p class="lede">Strategy, architecture and delivery are rarely done by the same people at the same time, and much is lost between them: a strategy the architects never read, the same questions asked again, decisions frozen in a deck long after the facts changed.</p>
+    <p class="lede-2">With AIFLC each field of work starts from what you approved in the one before, so your projects trace back to the strategy they serve. Nothing is asked twice, and what later work learns comes back to the earlier field, so decisions are revisited, not frozen.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">7</span><span class="what">fields of work, from strategy to product</span></div>
+      <div class="stat"><span class="num">36</span><span class="what">routes for approved work between fields</span></div>
+      <div class="stat"><span class="num">16</span><span class="what">pairs of fields joined by them</span></div>
+      <div class="stat"><span class="num">6</span><span class="what">routes that bring what was learned back</span></div>
+      <div class="stat"><span class="num">1</span><span class="what">shared record of the facts of the whole work</span></div>
+    </div>
+  </header>
+
+  <main class="body">
+    <div class="section" style="margin-bottom:3.6mm;">
+      <p class="eyebrow"><span class="dot"></span>What this gives you</p>
+      <h2>One line of sight, from the strategy to the work that delivers it</h2>
+      <div class="shift">
+        <div class="shift-head"><span></span><span>In conventional practice</span><span></span><span>With AIFLC</span></div>
+        <div class="shift-row"><span class="k">Alignment</span><span class="was">Strategy, architecture and projects drift apart; each team works from its own version.</span><span class="arrow">→</span><span class="now">Each field starts from what you approved in the one before, so the work traces back to the strategy it serves.</span></div>
+        <div class="shift-row"><span class="k">Questions</span><span class="was">Asked again by every new team.</span><span class="arrow">→</span><span class="now">Asked once. The next field reads what you already approved, instead of asking you again.</span></div>
+        <div class="shift-row"><span class="k">What travels</span><span class="was">A summary, rewritten for the next audience, at the end of a phase.</span><span class="arrow">→</span><span class="now">The approved result itself, by a route both fields agreed in advance.</span></div>
+        <div class="shift-row"><span class="k">Shared facts</span><span class="was">Copied into every deck; the copies drift apart.</span><span class="arrow">→</span><span class="now">Kept once. When they change, you are told in plain words what may need checking again.</span></div>
+        <div class="shift-row"><span class="k">Sign-off</span><span class="was">Unclear whether what was handed over was ever approved.</span><span class="arrow">→</span><span class="now">Only approved work moves on. Drafts never travel, and nothing is approved twice.</span></div>
+        <div class="shift-row"><span class="k">Learning</span><span class="was">What delivery learns reaches strategy late, if at all.</span><span class="arrow">→</span><span class="now">Feedback flows back into the earlier field's next round, without holding up current work.</span></div>
+      </div>
+    </div>
+
+    <p class="eyebrow"><span class="dot"></span>Start wherever you are</p>
+    <div class="grid-2">
+      <div class="card"><span class="tag">On its own</span><h3>Every field works without the others</h3><p>With nothing received, the work starts from your own documents or answers. Your execution plan can start from the strategy formulated here, or one you wrote elsewhere.</p></div>
+      <div class="card"><span class="tag">Joined up</span><h3>What is received only adds</h3><p>A result from another field adds a way in, never takes one away. Your data architecture can start from the business architecture you approved, or a list of data sources you supply.</p></div>
+    </div>
+    <p class="small muted" style="margin:2mm 0 0;">Use one field, or several: each runs on its own, and adding a neighbour adds to what you have instead of changing it.</p>
+
+  </main>
+
+  <footer class="foot">
+    <div class="views"><a href="00-aiflc-what-it-does-for-you.html">Value</a><a href="07-aiflc-ai-in-the-business.html">AI age</a><a href="08-aiflc-one-system.html">System</a><a href="09-aiflc-built-to-be-trusted.html">Trust</a><a href="10-aiflc-the-method.html">Method</a><a class="on" href="11-aiflc-one-flow.html" aria-current="page">Flow</a><a href="12-aiflc-industry-knowledge.html">Knowledge</a><a href="13-aiflc-in-operation.html">Operation</a><a href="14-aiflc-growth.html">Growth</a><a href="15-aiflc-technical-appendix.html">Technical</a></div>
+    <div class="sigline"><span>Built by Mohammad Maheri · <a href="https://www.linkedin.com/in/mohammad-maheri-8399565b">linkedin.com/in/mohammad-maheri-8399565b</a> · <a href="https://github.com/mbmd/AIFLC">github.com/mbmd/AIFLC</a></span><span class="page">AIFLC · One flow · 1 / 2</span></div>
+  </footer>
+</section>
+
+<!-- ============ SIDE 2 ============ -->
+<section class="sheet">
+  <div class="brand-bar"></div>
+  <div class="head">
+    <p class="eyebrow"><span class="dot"></span>Why you can trust it works</p>
+    <h2 class="big">Seven fields, joined where both sides agree</h2>
+  </div>
+
+  <main class="body" style="padding-top:2mm;">
+    <div class="figure narrow" style="margin-bottom:2mm;">
+      <svg class="net" viewBox="0 0 720 372" role="img" aria-label="The seven families as a network: sixteen pairs of families joined by thirty-six declared hand-offs, with six hand-offs that loop back">
+        <defs>
+          <marker id="af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111318"/></marker>
+          <marker id="al" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b6f7a"/></marker>
+        </defs>
+
+        <!-- legend -->
+        <text x="14" y="18" class="lgb">KEY</text>
+        <line x1="14" y1="34" x2="46" y2="34" class="ef" marker-end="url(#af)"/>
+        <text x="54" y="37" class="lg">hand-off going forward</text>
+        <line x1="14" y1="52" x2="46" y2="52" class="el" marker-end="url(#al)"/>
+        <text x="54" y="55" class="lg">loop back, one hand-off each</text>
+        <g class="badge"><circle cx="26" cy="72" r="8"/><text x="26" y="75.5" text-anchor="middle">n</text></g>
+        <text x="54" y="75" class="lg">hand-offs on that line</text>
+
+        <!-- edges (drawn first, under the nodes) -->
+        <line x1="122" y1="159" x2="123" y2="233" class="ef" marker-end="url(#af)"/>
+        <line x1="133" y1="237" x2="132" y2="163" class="el" marker-end="url(#al)"/>
+        <line x1="180" y1="107" x2="236" y2="80" class="ef" marker-end="url(#af)"/>
+        <line x1="184" y1="294" x2="238" y2="318" class="ef" marker-end="url(#af)"/>
+        <line x1="251" y1="312" x2="197" y2="288" class="el" marker-end="url(#al)"/>
+        <line x1="371" y1="54" x2="444" y2="63" class="ef" marker-end="url(#af)"/>
+        <line x1="369" y1="64" x2="442" y2="73" class="el" marker-end="url(#al)"/>
+        <line x1="321" y1="76" x2="497" y2="282" class="ef" marker-end="url(#af)"/>
+        <line x1="355" y1="81" x2="549" y2="169" class="ef" marker-end="url(#af)"/>
+        <line x1="562" y1="163" x2="368" y2="75" class="el" marker-end="url(#al)"/>
+        <line x1="300" y1="76" x2="305" y2="313" class="ef" marker-end="url(#af)"/>
+        <line x1="519" y1="104" x2="522" y2="282" class="ef" marker-end="url(#af)"/>
+        <line x1="537" y1="107" x2="588" y2="167" class="ef" marker-end="url(#af)"/>
+        <line x1="599" y1="165" x2="548" y2="105" class="el" marker-end="url(#al)"/>
+        <line x1="548" y1="289" x2="598" y2="227" class="ef" marker-end="url(#af)"/>
+        <line x1="593" y1="217" x2="543" y2="279" class="el" marker-end="url(#al)"/>
+        <line x1="452" y1="322" x2="381" y2="332" class="ef" marker-end="url(#af)"/>
+
+        <!-- nodes: every family the same size -->
+        <rect x="58" y="110" width="136" height="46" rx="10" fill="#8e44ad"/>
+        <text x="126" y="129" text-anchor="middle" class="nd">Strategy</text><text x="126" y="144" text-anchor="middle" class="nc">Formulation (SFLC)</text>
+        <rect x="61" y="240" width="136" height="46" rx="10" fill="#8e44ad"/>
+        <text x="129" y="259" text-anchor="middle" class="nd">Strategy</text><text x="129" y="274" text-anchor="middle" class="nc">Execution (SXLC)</text>
+        <rect x="231" y="27" width="136" height="46" rx="10" fill="#1f7a6d"/>
+        <text x="299" y="46" text-anchor="middle" class="nd">Business</text><text x="299" y="61" text-anchor="middle" class="nc">Architecture (BALC)</text>
+        <rect x="450" y="55" width="136" height="46" rx="10" fill="#1f7a6d"/>
+        <text x="518" y="74" text-anchor="middle" class="nd">Data</text><text x="518" y="89" text-anchor="middle" class="nc">Architecture (DALC)</text>
+        <rect x="550" y="171" width="136" height="46" rx="10" fill="#1f7a6d"/>
+        <text x="618" y="190" text-anchor="middle" class="nd">Technology</text><text x="618" y="205" text-anchor="middle" class="nc">Architecture (TALC)</text>
+        <rect x="455" y="289" width="136" height="46" rx="10" fill="#1f7a6d"/>
+        <text x="523" y="308" text-anchor="middle" class="nd">Application</text><text x="523" y="323" text-anchor="middle" class="nc">Architecture (AALC)</text>
+        <rect x="238" y="320" width="136" height="46" rx="10" fill="#b4531f"/>
+        <text x="306" y="339" text-anchor="middle" class="nd">Product</text><text x="306" y="354" text-anchor="middle" class="nc">Development (PDLC)</text>
+
+        <!-- hand-off counts on the forward lines -->
+        <g class="badge"><circle cx="122" cy="196" r="9"/><text x="122" y="199.5" text-anchor="middle">1</text></g>
+        <g class="badge"><circle cx="208" cy="94" r="9"/><text x="208" y="97.5" text-anchor="middle">1</text></g>
+        <g class="badge"><circle cx="211" cy="306" r="9"/><text x="211" y="309.5" text-anchor="middle">3</text></g>
+        <g class="badge"><circle cx="407" cy="59" r="9"/><text x="407" y="62.5" text-anchor="middle">1</text></g>
+        <g class="badge"><circle cx="395" cy="163" r="9"/><text x="395" y="166.5" text-anchor="middle">2</text></g>
+        <g class="badge"><circle cx="425" cy="112" r="9"/><text x="425" y="115.5" text-anchor="middle">3</text></g>
+        <g class="badge"><circle cx="302" cy="194" r="9"/><text x="302" y="197.5" text-anchor="middle">1</text></g>
+        <g class="badge"><circle cx="521" cy="214" r="9"/><text x="521" y="217.5" text-anchor="middle">4</text></g>
+        <g class="badge"><circle cx="562" cy="137" r="9"/><text x="562" y="140.5" text-anchor="middle">4</text></g>
+        <g class="badge"><circle cx="573" cy="258" r="9"/><text x="573" y="261.5" text-anchor="middle">2</text></g>
+        <g class="badge"><circle cx="416" cy="327" r="9"/><text x="416" y="330.5" text-anchor="middle">8</text></g>
+      </svg>
+      <p class="caption">Who hands on to whom today. A line joins two fields only where both have agreed the hand-off in advance. A dashed line loops back: feedback or a change, taken into the receiving field's next round whenever it arrives. One of Business Architecture's two hand-offs to Data Architecture is itself a loop back.</p>
+    </div>
+
+    <p class="eyebrow" style="margin-top:1mm;"><span class="dot"></span>How approved work moves on</p>
+    <div class="flow" style="margin-bottom:3mm;">
+      <div class="f"><h3>Approved first</h3><p>Only a result you have approved can move on. Drafts never travel, and the next field does not ask you to approve it again.</p></div>
+      <div class="f"><h3>Agreed in advance</h3><p>Each field names what it sends and what it receives. No piece of work reaches into the middle of another field's work.</p></div>
+      <div class="f"><h3>Checked before it is used</h3><p>The receiving work checks that the result is one it can use, and that the parts it cannot work without are there.</p></div>
+      <div class="f"><h3>A clear outcome</h3><p>It starts; starts and tells you what is missing; or does not start and says why. With nothing received, it starts from your material.</p></div>
+    </div>
+
+    <p class="eyebrow"><span class="dot"></span>What carries the work, the same in every field</p>
+    <div class="grid-2" style="gap:5mm;margin-bottom:3.4mm;">
+      <div>
+        <h3>A router that keeps track (the Flow Orchestrator)</h3>
+        <p class="small" style="margin:0;">Knows where each piece of work stands and what may start next. A conflict is flagged and held for a person to decide, never settled quietly.</p>
+      </div>
+      <div>
+        <h3>A data engine that keeps history (the Data Fabric)</h3>
+        <p class="small" style="margin:0;">Makes results readable by a dashboard or a report, and keeps dated snapshots so a later round can compare today with what was approved.</p>
+      </div>
+    </div>
+
+    <div class="card dark" style="padding:4mm 4.4mm 3.6mm;">
+      <span class="tag" style="color:#a9adb8;">Not a one-way flow</span>
+      <h3 style="font-size:11.5pt;margin-bottom:2.4mm;">Decisions are revisited, not frozen</h3>
+      <div class="grid-3" style="gap:4mm;">
+        <div><h3 style="font-size:9pt;color:#f5f6f8;">Inside one step</h3><p>Send a draft back, or bring new information while reviewing: the draft is updated and reviewed again. Nothing is fixed while a question is open.</p></div>
+        <div><h3 style="font-size:9pt;color:#f5f6f8;">Over time, inside a field</h3><p>Work is built to be entered again: a later round reviews what changed since the last approved version. Strategy Performance Review &amp; Governance compares results with the scorecard so you can decide what to adapt.</p></div>
+        <div><h3 style="font-size:9pt;color:#f5f6f8;">Between fields</h3><p>Six of the 36 hand-offs loop back: a signal that the strategy needs reformulating, technology constraints back to the other architecture fields, delivery feedback back to Strategy Execution.</p></div>
+      </div>
+      <p style="margin-top:2.6mm;font-size:7.9pt;color:#a9adb8;">Every revisit goes back through your approval. The widest loop, from running what was built back to deciding, waits on run-stage families that are designed, not built.</p>
+    </div>
+
+    <div class="callout" style="margin:2.6mm 0 0;padding-top:2.4mm;padding-bottom:2.4mm;">
+      <p class="eyebrow" style="margin-bottom:1mm;">See it before you believe it</p>
+      <h3 style="font-size:11.5pt;margin-bottom:1mm;">Bring one real question, and judge the result on your own case.</h3>
+      <p class="small">Take a strategy you already have, and see whether the next field builds on it without asking you again.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="views"><a href="00-aiflc-what-it-does-for-you.html">Value</a><a href="07-aiflc-ai-in-the-business.html">AI age</a><a href="08-aiflc-one-system.html">System</a><a href="09-aiflc-built-to-be-trusted.html">Trust</a><a href="10-aiflc-the-method.html">Method</a><a class="on" href="11-aiflc-one-flow.html" aria-current="page">Flow</a><a href="12-aiflc-industry-knowledge.html">Knowledge</a><a href="13-aiflc-in-operation.html">Operation</a><a href="14-aiflc-growth.html">Growth</a><a href="15-aiflc-technical-appendix.html">Technical</a></div>
+    <div class="sigline"><span>Built by Mohammad Maheri · <a href="https://www.linkedin.com/in/mohammad-maheri-8399565b">linkedin.com/in/mohammad-maheri-8399565b</a> · <a href="https://github.com/mbmd/AIFLC">github.com/mbmd/AIFLC</a><br>For private discussion. Statements as AIFLC's own files hold them, as of 10 December 2026.</span><span class="page">AIFLC · One flow · 2 / 2</span></div>
+  </footer>
+</section>
+
+</body>
+</html>

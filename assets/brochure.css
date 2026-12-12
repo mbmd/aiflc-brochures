@@ -1,0 +1,290 @@
+/* AIFLC brochures - shared print stylesheet, layout v2 (2026-11-24).
+   A4 portrait, two sides per brochure. Open the HTML in a browser and print to PDF
+   (paper A4, margins none, background graphics on).
+   Colours follow the AIFLC Catalogue; the three track colours appear together as one brand bar,
+   so no family's colour leads (equal weight). */
+
+:root {
+  --ink: #111318;
+  --ink-2: #3a3d45;
+  --muted: #6b6f7a;
+  --line: #e3e5ea;
+  --tint: #f4f5f8;
+  --tint-2: #eceef3;
+  --night: #0e1016;
+  --night-2: #1a1d26;
+  --on-night: #f5f6f8;
+  --on-night-2: #a9adb8;
+  --link: #0a66c2;
+  --strategy: #8e44ad;
+  --architecture: #1f7a6d;
+  --product: #b4531f;
+  --designed: #9a9ea8;
+  --brand: linear-gradient(90deg, var(--strategy) 0%, var(--architecture) 50%, var(--product) 100%);
+  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pad-x: 15mm;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #d9dbe1;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 9.4pt;
+  line-height: 1.45;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 10mm auto;
+  background: #fff;
+  box-shadow: 0 6px 28px rgba(14, 16, 22, 0.18);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media print {
+  body { background: none; }
+  .sheet { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+}
+
+/* ---------- Brand bar ---------- */
+.brand-bar { height: 2.2mm; background: var(--brand); flex: none; }
+
+/* ---------- Cover (side 1) ---------- */
+.cover {
+  background: radial-gradient(120% 140% at 100% 0%, #222634 0%, var(--night) 55%);
+  color: var(--on-night);
+  padding: 11mm var(--pad-x) 7mm;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.cover .arcs { position: absolute; right: -28mm; top: -30mm; width: 120mm; opacity: 0.16; pointer-events: none; }
+.topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7mm; position: relative; }
+.wordmark { font-family: var(--display); font-weight: 700; font-size: 11pt; letter-spacing: 0.04em; }
+.wordmark span { font-weight: 400; color: var(--on-night-2); letter-spacing: 0.02em; margin-left: 2mm; font-size: 8.4pt; }
+.badge {
+  font-size: 7.4pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--on-night); border: 0.3mm solid rgba(255,255,255,0.28); border-radius: 99px; padding: 1mm 3mm;
+}
+.cover h1 {
+  font-family: var(--display);
+  font-size: 26pt; line-height: 1.05; letter-spacing: -0.022em; font-weight: 700;
+  margin: 0 0 5mm; max-width: 165mm; position: relative;
+}
+.cover h1 em { font-style: normal; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover .lede { font-size: 10.8pt; line-height: 1.45; color: var(--on-night); max-width: 158mm; margin: 0 0 3mm; position: relative; }
+.cover .lede-2 { font-size: 9.4pt; line-height: 1.5; color: var(--on-night-2); max-width: 158mm; margin: 0; position: relative; }
+
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin-top: 6mm; position: relative; }
+.stat { background: rgba(255,255,255,0.06); border: 0.25mm solid rgba(255,255,255,0.10); border-radius: 3mm; padding: 3mm 3mm 2.6mm; }
+.stat .num { display: block; font-family: var(--display); font-size: 21pt; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.stat .what { display: block; font-size: 7.4pt; color: var(--on-night-2); line-height: 1.32; margin-top: 1.6mm; }
+
+/* ---------- Body ---------- */
+.body { padding: 6mm var(--pad-x) 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+.head { padding: 8mm var(--pad-x) 0; }
+.eyebrow { font-size: 7.6pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 2mm; }
+.eyebrow .dot { display: inline-block; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--brand); margin-right: 1.6mm; vertical-align: 0.2mm; }
+h2 { font-family: var(--display); font-size: 15pt; line-height: 1.15; letter-spacing: -0.012em; margin: 0 0 3.5mm; font-weight: 700; }
+h2.big { font-size: 19pt; letter-spacing: -0.018em; }
+h3 { font-size: 9.8pt; margin: 0 0 1mm; font-weight: 700; line-height: 1.25; }
+p { margin: 0 0 2.4mm; }
+.muted { color: var(--muted); }
+.small { font-size: 8.3pt; }
+a { color: var(--link); text-decoration: none; }
+.section { margin-bottom: 4.5mm; }
+
+/* Before and after rows */
+.shift { display: grid; gap: 1.2mm; }
+.shift-head, .shift-row { display: grid; grid-template-columns: 23mm 1fr 4mm 1.3fr; align-items: center; gap: 2.2mm; }
+.shift-head { font-size: 7.2pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 3mm; }
+.shift-row { background: var(--tint); border-radius: 2.4mm; padding: 1.7mm 3mm; }
+.shift-row .k { font-weight: 700; font-size: 8.8pt; }
+.shift-row .was { color: var(--muted); font-size: 8.1pt; line-height: 1.32; }
+.shift-row .arrow { color: var(--ink); text-align: center; font-size: 11pt; }
+.shift-row .now { font-size: 8.3pt; line-height: 1.32; font-weight: 500; }
+
+/* Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.card { background: var(--tint); border-radius: 3mm; padding: 3.4mm 3.6mm; break-inside: avoid; position: relative; }
+.card .tag { display: block; font-size: 7pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4mm; }
+.card .tag b { display: inline-block; min-width: 4.6mm; height: 4.6mm; line-height: 4.6mm; border-radius: 1.2mm; background: var(--ink); color: #fff; text-align: center; font-size: 7pt; margin-right: 1.6mm; letter-spacing: 0; }
+.card h3 { font-size: 9.6pt; }
+.card p { margin: 0; font-size: 8.4pt; line-height: 1.4; color: var(--ink-2); }
+.card.line { background: #fff; border: 0.3mm solid var(--line); }
+.card.dark { background: var(--night); color: var(--on-night); }
+.card.dark p { color: var(--on-night-2); }
+.card.dark .tag { color: var(--on-night-2); }
+
+/* Callout */
+.callout { position: relative; background: var(--tint); border-radius: 3mm; padding: 3.6mm 4.2mm 3.6mm 6mm; margin: 0 0 3mm; overflow: hidden; }
+.callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.4mm; background: var(--brand); }
+.callout h3 { margin-bottom: 1.6mm; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+ul.tight { margin: 0 0 2.4mm; padding-left: 4.2mm; }
+ul.tight li { margin-bottom: 1.1mm; }
+ul.checks { list-style: none; margin: 0; padding: 0; }
+ul.checks li { position: relative; padding-left: 5mm; margin-bottom: 1.3mm; font-size: 8.4pt; }
+ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--brand); }
+
+/* Figures */
+.figure { margin: 0 0 3mm; }
+.figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.figure.narrow svg { width: 88%; }
+.caption { font-size: 7.8pt; color: var(--muted); margin-top: 1.6mm; }
+
+/* Numbered flow */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 0 5mm; counter-reset: f; }
+.flow .f { position: relative; padding: 0 3mm 0 0; }
+.flow .f::before { counter-increment: f; content: "0" counter(f); display: block; font-family: var(--display); font-size: 17pt; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1mm; }
+.flow .f::after { content: ""; position: absolute; left: 11mm; right: 3mm; top: 3.6mm; height: 0.4mm; background: var(--line); }
+.flow .f:last-child::after { display: none; }
+.flow .f h3 { font-size: 9.2pt; }
+.flow .f p { font-size: 8.2pt; margin: 0; color: var(--ink-2); line-height: 1.38; }
+
+/* Small pieces */
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; }
+.pills { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.pill { font-size: 7.8pt; font-weight: 600; padding: 0.7mm 2.4mm; border-radius: 99px; background: var(--tint-2); color: var(--ink); }
+.fam { display: inline-block; padding: 0.6mm 2.2mm; border-radius: 99px; color: #fff; font-size: 7.6pt; font-weight: 600; margin: 0 1mm 1.2mm 0; }
+.fam.s { background: var(--strategy); }
+.fam.a { background: var(--architecture); }
+.fam.p { background: var(--product); }
+.fam.d { background: none; color: var(--designed); border: 0.3mm dashed var(--designed); }
+.kv { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
+.kv td { padding: 1.5mm 0; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
+.kv td:first-child { font-weight: 700; width: 30mm; padding-right: 3mm; }
+.kv td:last-child { color: var(--ink-2); }
+
+/* ---------- Footer, on every sheet ---------- */
+.foot { margin-top: auto; padding: 4mm var(--pad-x) 8mm; flex: none; }
+.views { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1mm; margin-bottom: 3mm; }
+.views span, .views a { font-size: 6.2pt; font-weight: 600; color: var(--muted); border-top: 0.6mm solid var(--line); padding-top: 1.2mm; letter-spacing: 0.02em; }
+.views span.on, .views a.on { color: var(--ink); border-image: var(--brand) 1; border-top-width: 0.8mm; border-top-style: solid; }
+.sigline { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; font-size: 7.2pt; color: var(--muted); }
+.sigline a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.5mm; }
+.sigline .page { white-space: nowrap; }
+
+/* ---------- Screen navigation (hidden in print, so the PDFs are unchanged) ---------- */
+.views a { text-decoration: none; display: block; }
+.views a:hover { color: var(--ink); }
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 2.4mm 4mm; flex-wrap: wrap;
+  padding: 2.2mm 6mm; background: rgba(14, 16, 22, 0.94);
+  backdrop-filter: saturate(140%) blur(6px); -webkit-backdrop-filter: saturate(140%) blur(6px);
+  border-bottom: 0.6mm solid transparent; border-image: var(--brand) 1;
+  font-family: var(--font); font-size: 10pt;
+}
+.nav a { color: var(--on-night-2); text-decoration: none; }
+.nav a:hover, .nav a:focus-visible { color: var(--on-night); }
+.nav .nav-home { font-size: 11pt; font-family: var(--display); font-weight: 700; color: var(--on-night); letter-spacing: 0.03em; white-space: nowrap; }
+.nav .nav-home span { font-weight: 400; color: var(--on-night-2); margin-left: 1.6mm; }
+.nav .nav-views { display: flex; gap: 0.8mm; flex-wrap: wrap; align-items: center; margin: 0 auto; }
+.nav .nav-views a { padding: 1.7mm 3mm; line-height: 1.4; border-radius: 99px; white-space: nowrap; transition: background-color .12s ease, color .12s ease; }
+.nav .nav-views a:hover { background: rgba(255, 255, 255, 0.07); }
+.nav .nav-views a[aria-current="page"] { background: rgba(255, 255, 255, 0.17); color: var(--on-night); font-weight: 600; }
+/* Brochure numbers (2026-12-10, owner: the numbers on the navigators are not usual; said first of the Persian pages, then applied to these).
+   No page shows a brochure's number: the two navigation bars, the home page's cards and the cover badges name a brochure by its title alone.
+   The number stays in the file name. */
+/* Three groups told apart by a thin rule: the value sheet (00), the six "for you" sheets (01 to 06), the system (07 to 14). A group starts at its
+   inline start, so the space and the rule sit there (logical properties, so the Persian copy mirrors them without a rule of its own). */
+.nav .nav-views a:nth-child(2), .nav .nav-views a:nth-child(8) { margin-inline-start: 3.6mm; position: relative; }
+.nav .nav-views a:nth-child(2)::before, .nav .nav-views a:nth-child(8)::before { content: ""; position: absolute; inset-inline-start: -2.4mm; top: 24%; bottom: 24%; width: 0.3mm; background: rgba(255, 255, 255, 0.24); }
+.nav .nav-step { display: flex; gap: 2mm; white-space: nowrap; }
+.nav .nav-step a, .nav .nav-step span { padding: 1.5mm 3.2mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; transition: background-color .12s ease, border-color .12s ease; }
+.nav .nav-step a:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.42); }
+.nav .nav-step span { color: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.10); }
+.nav a:focus-visible, .view-switch button:focus-visible { outline: 0.55mm solid rgba(255, 255, 255, 0.75); outline-offset: 0.5mm; }
+@media print { .nav { display: none !important; } }
+/* A window too narrow for the fifteen titles beside the brand and the buttons: the titles take a row of their own below them, one line that
+   scrolls sideways (assets/nav.js brings the open brochure into view), never a wrapped row with one title left alone on the second line. */
+@media (max-width: 1260px) {
+  .nav .nav-views { order: 3; width: 100%; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav .nav-views::-webkit-scrollbar { display: none; }
+  .nav .nav-views a { flex: 0 0 auto; }
+  .nav .nav-step { margin-inline-start: auto; }
+}
+@media (max-width: 760px) { .nav { gap: 2mm; padding: 2mm 3mm; } }
+/* A phone: the width switch is hidden, which gives one of the bar's three rows back to the page. A phone opens at full width
+   by default, and a width the reader chose earlier in this browser still applies. */
+@media (max-width: 560px) { .nav .view-switch { display: none; } }
+
+/* ---------- Index page (screen only) ---------- */
+.index-wrap { max-width: 260mm; margin: 0 auto; padding: 12mm 8mm 16mm; }
+.index-hero { background: radial-gradient(120% 140% at 100% 0%, #222634 0%, var(--night) 55%); color: var(--on-night); border-radius: 5mm; padding: 12mm 12mm 10mm; margin-bottom: 8mm; position: relative; overflow: hidden; }
+.index-hero h1 { font-family: var(--display); font-size: 28pt; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 4mm; }
+.index-hero h1 em { font-style: normal; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.index-hero p { color: var(--on-night-2); font-size: 11pt; max-width: 170mm; margin: 0; }
+.index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72mm, 1fr)); gap: 5mm; }
+.index-card { display: block; background: #fff; border-radius: 4mm; padding: 6mm; text-decoration: none; color: var(--ink); box-shadow: 0 2px 12px rgba(14, 16, 22, 0.08); border-top: 1.2mm solid transparent; border-image: var(--brand) 1; transition: transform .15s ease, box-shadow .15s ease; }
+.index-card:hover, .index-card:focus-visible { transform: translateY(-1mm); box-shadow: 0 8px 24px rgba(14, 16, 22, 0.14); }
+.index-card h2 { font-size: 13pt; margin: 0 0 2mm; }
+.index-card p { font-size: 9.6pt; color: var(--ink-2); margin: 0; }
+.index-foot { margin-top: 10mm; font-size: 8.4pt; color: var(--muted); display: flex; justify-content: space-between; gap: 6mm; flex-wrap: wrap; }
+.index-foot a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
+/* ---------- Two widths on screen ----------
+   On screen each sheet opens full width by default: it spans the window, less a margin, and its height follows its
+   content, while its text blocks keep their own maximum widths. "Page width" (data-width="page" on the root, set by
+   assets/view.js) shows each sheet as the A4 page it prints as. Print is untouched: the rules below are screen-only,
+   and the print rules above fix A4 whatever the screen mode. */
+@media screen {
+  html:not([data-width="page"]) .sheet { width: auto; height: auto; margin: 10mm 16px; }
+  html:not([data-width="page"]) .index-wrap { max-width: none; }
+  /* Prose keeps its reading length in full width, as the AIFLC Catalogue's does: a paragraph
+     in a sheet's body is capped at 180 mm, about the catalogue's 40em; boxes and grids still span the sheet. */
+  html:not([data-width="page"]) .sheet .body p { max-width: 180mm; }
+}
+.view-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; white-space: nowrap; }
+.view-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 99px; padding: 1.2mm 2.8mm; cursor: pointer; }
+.view-switch button:hover, .view-switch button:focus-visible { color: var(--on-night); }
+.view-switch button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.12); color: var(--on-night); }
+.view-switch.floating { position: fixed; top: 8px; right: 8px; z-index: 20; background: var(--night); font-family: var(--font); font-size: 9.5pt; }
+@media print { .view-switch { display: none !important; } }
+
+/* ---------- Text size on screen (2026-12-12, owner: most of the readers cannot read small type) ----------
+   assets/zoom.js sets data-zoom on the root (100, 125, 150, 175 or 200; it opens at 125) and builds the three buttons beside the
+   width switch. The sheets, and the home page's wrapper, are scaled with the zoom property, which scales a block as a whole:
+   at "Page width" the A4 sheet grows with all it holds, so nothing on it can move or be cut off; at "Full width" the sheet
+   spans the window as before and its text is set larger and wraps to fit. Screen only: print and the PDFs never read this.
+   A phone (under 561 px) gets no zoom and no buttons; its own pinch does the job. The bar itself is not scaled. */
+@media screen and (min-width: 561px) {
+  html[data-zoom="125"] .sheet, html[data-zoom="125"] .index-wrap { zoom: 1.25; }
+  html[data-zoom="150"] .sheet, html[data-zoom="150"] .index-wrap { zoom: 1.5; }
+  html[data-zoom="175"] .sheet, html[data-zoom="175"] .index-wrap { zoom: 1.75; }
+  html[data-zoom="200"] .sheet, html[data-zoom="200"] .index-wrap { zoom: 2; }
+}
+.zoom-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; white-space: nowrap; }
+.zoom-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 99px; padding: 1.2mm 2.8mm; cursor: pointer; }
+.zoom-switch button:hover, .zoom-switch button:focus-visible { color: var(--on-night); }
+.zoom-switch button:focus-visible { outline: 0.55mm solid rgba(255, 255, 255, 0.75); outline-offset: 0.5mm; }
+.zoom-switch button[data-zoom-act="reset"] { min-width: 13mm; text-align: center; font-variant-numeric: tabular-nums; }
+.zoom-switch button:disabled { opacity: 0.35; cursor: default; color: var(--on-night-2); }
+.zoom-switch.floating { position: fixed; top: 8px; right: 8px; z-index: 20; background: var(--night); font-family: var(--font); font-size: 9.5pt; }
+/* At "Full width" a zoomed sheet is laid out narrower than an A4 page, and the tables whose cells never wrap (several, on the
+   technical appendix) would run past their sheet. At a zoomed size, in full width only, table cells may wrap; at 100%, at
+   "Page width" and in print every table is exactly as it was. */
+@media screen and (min-width: 561px) {
+  html[data-zoom]:not([data-zoom="100"]):not([data-width="page"]) .sheet table :is(td, th) { white-space: normal; }
+  /* the same for the sheets' grids: an item may shrink below its longest word, and a long word may break, instead of pushing its track wider */
+  html[data-zoom]:not([data-zoom="100"]):not([data-width="page"]) .sheet :is(.grid-2, .grid-3, .grid-4, .flow, .stats) > * { min-width: 0; overflow-wrap: anywhere; }
+  /* and a long file name in a code span may break where it must */
+  html[data-zoom]:not([data-zoom="100"]):not([data-width="page"]) .sheet code { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) { .zoom-switch { display: none; } }
+@media print { .zoom-switch { display: none !important; } }
