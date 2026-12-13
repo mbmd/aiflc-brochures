@@ -276,8 +276,7 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 .zoom-switch button[data-zoom-act="reset"] { min-width: 13mm; text-align: center; font-variant-numeric: tabular-nums; }
 .zoom-switch button:disabled { opacity: 0.35; cursor: default; color: var(--on-night-2); }
 .zoom-switch.floating { position: fixed; top: 8px; right: 8px; z-index: 20; background: var(--night); font-family: var(--font); font-size: 9.5pt; }
-/* At "Full width" a zoomed sheet is laid out narrower than an A4 page, and the tables whose cells never wrap (several, on the
-   technical appendix) would run past their sheet. At a zoomed size, in full width only, table cells may wrap; at 100%, at
+/* At "Full width" a zoomed sheet is laid out narrower than an A4 page, and the tables whose cells never wrap would run past their sheet. At a zoomed size, in full width only, table cells may wrap; at 100%, at
    "Page width" and in print every table is exactly as it was. */
 @media screen and (min-width: 561px) {
   html[data-zoom]:not([data-zoom="100"]):not([data-width="page"]) .sheet table :is(td, th) { white-space: normal; }

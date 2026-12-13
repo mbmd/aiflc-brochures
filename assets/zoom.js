@@ -10,14 +10,14 @@
   where the page has no width switch the control goes at the end of the bar.
 
   A limit, measured in headless Chrome on 2026-12-12: at "Full width" a zoomed sheet is laid out in the window's width divided by
-  the zoom, and the dense pages (the technical appendix above all) cut text off below about 680 px of layout. So at "Full width"
+  the zoom, and the dense pages cut text off below about 680 px of layout. So at "Full width"
   the larger button stops at the largest size that keeps the layout at least 680 px wide (a 1366 px window: all five sizes; a
   1100 px window: up to 150 per cent). The cap is only applied, never saved: the reader's own choice stays as it was, and returns
   when the window is wider. "Page width" shows each sheet as the A4 page it prints as and scales it whole, so it has no cap.
 
   The same file serves the English brochures and the Persian copy. It carries English text only: the Persian copy's spoken labels
   are in its own file, brochures/fa/assets/zoom-fa.js, which sets window.AIFLC_ZOOM_TEXT before this file loads (the visible text
-  stays "A-", the per cent and "A+", which read the same in both, Latin digits being the clear form for a figure such as 100),
+  stays "A−", the per cent and "A+", which read the same in both, Latin digits being the clear form for a figure such as 100),
   so that no Persian text travels in the English set. On a phone (a window under 561 px) the control is hidden and no zoom applies: the phone's own pinch does it.
 */
 (function () {
@@ -29,7 +29,7 @@
   var root = document.documentElement;
   // the spoken labels: English here; a copy in another language defines window.AIFLC_ZOOM_TEXT in its own file, loaded just before this one
   var TEXT = window.AIFLC_ZOOM_TEXT || { group: 'Text size', smaller: 'Smaller text', larger: 'Larger text', reset: 'Back to 100%',
-        capped: ' (this window is too narrow for more at Full width; Page width goes further)' };
+        capped: ' (this window is too narrow for more at Full width; Page width goes further)', sep: ', ' };
 
   function read() {
     var v;
@@ -81,6 +81,10 @@
       var c = cap();
       root.setAttribute('data-zoom', String(a));
       level.textContent = a + '%';
+      // the spoken name starts with the visible text (WCAG 2.5.3, label in name): the size, then what a press does; at 100 a press changes nothing
+      var spoken = a === STEPS[0] ? a + '%' : a + '%' + (TEXT.sep || ', ') + TEXT.reset;
+      level.setAttribute('aria-label', spoken);
+      level.title = spoken;
       smaller.disabled = a <= STEPS[0];
       larger.disabled = a >= STEPS[STEPS.length - 1] || a >= c;
       var why = (a >= c && a < STEPS[STEPS.length - 1]) ? TEXT.capped : '';
