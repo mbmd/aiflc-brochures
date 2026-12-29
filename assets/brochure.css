@@ -1,28 +1,36 @@
-/* AIFLC brochures - shared print stylesheet, layout v2 (2026-11-24).
+/* AIFLC brochures - shared print stylesheet, layout v3 (2026-12-26): the look of www.aiflc.online on paper.
    A4 portrait, two sides per brochure. Open the HTML in a browser and print to PDF
    (paper A4, margins none, background graphics on).
-   Colours follow the AIFLC Catalogue; the three track colours appear together as one brand bar,
-   so no family's colour leads (equal weight). */
+   A field's colour marks that field and nothing else (the colour map of 2026-12-24), so the ground, the rules and the
+   markers are plum, lilac and ink. Boxes are drawn with rules, not with rounded tiles.
+   The two typefaces travel with the pages (fonts/), so every computer breaks the lines alike and every sheet fits.
+   The scenario sheets use this stylesheet too: measure them as well after a change here. */
+
+/* One file holds every weight of Commissioner, the same file the website uses; the wordmark is its flared cut. */
+@font-face { font-family: "Commissioner"; font-weight: 100 900; font-display: block; src: url("fonts/Commissioner-Variable.woff2") format("woff2"); }
+@font-face { font-family: "Hedvig Letters Serif"; font-weight: 400; font-display: block; src: url("fonts/HedvigLettersSerif-Regular.woff2") format("woff2"); }
 
 :root {
-  --ink: #111318;
-  --ink-2: #3a3d45;
-  --muted: #6b6f7a;
-  --line: #e3e5ea;
-  --tint: #f4f5f8;
-  --tint-2: #eceef3;
-  --night: #0e1016;
-  --night-2: #1a1d26;
-  --on-night: #f5f6f8;
-  --on-night-2: #a9adb8;
-  --link: #0a66c2;
+  --ink: #1d0f2e;
+  --ink-2: #463a54;
+  --muted: #6a5d79;
+  --line: #d3c4e0;
+  --line-2: #b9a3cc;
+  --tint: #f1e8f9;
+  --tint-2: #eadcf6;
+  --night: #24103b;
+  --night-2: #321a4e;
+  --on-night: #fff;
+  --on-night-2: #d9cbe6;
+  --accent: #ffab70;        /* on plum only: the figures on the cover */
+  --link: #6b2e94;
   --strategy: #8e44ad;
   --architecture: #1f7a6d;
+  --process: #2f5fb3;
   --product: #b4531f;
-  --designed: #9a9ea8;
-  --brand: linear-gradient(90deg, var(--strategy) 0%, var(--architecture) 50%, var(--product) 100%);
-  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --designed: #84788f;
+  --font: "Commissioner", "Segoe UI", system-ui, sans-serif;
+  --display: "Hedvig Letters Serif", Georgia, serif;
   --pad-x: 15mm;
 }
 
@@ -31,10 +39,10 @@
 html, body { margin: 0; padding: 0; }
 
 body {
-  background: #d9dbe1;
+  background: #eadcf6;
   color: var(--ink);
   font-family: var(--font);
-  font-size: 9.4pt;
+  font-size: 9.2pt;
   line-height: 1.45;
   font-feature-settings: "tnum" 1, "lnum" 1;
   -webkit-print-color-adjust: exact;
@@ -46,7 +54,7 @@ body {
   height: 297mm;
   margin: 10mm auto;
   background: #fff;
-  box-shadow: 0 6px 28px rgba(14, 16, 22, 0.18);
+  box-shadow: 0 10px 30px rgba(50, 20, 80, 0.16);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -58,81 +66,74 @@ body {
   .sheet:last-child { break-after: auto; page-break-after: auto; }
 }
 
-/* ---------- Brand bar ---------- */
-.brand-bar { height: 2.2mm; background: var(--brand); flex: none; }
+/* ---------- Brand bar ----------
+   Not shown since layout v3; the element stays in the pages. */
+.brand-bar { display: none; }
 
 /* ---------- Cover (side 1) ---------- */
-.cover {
-  background: radial-gradient(120% 140% at 100% 0%, #222634 0%, var(--night) 55%);
-  color: var(--on-night);
-  padding: 11mm var(--pad-x) 7mm;
-  position: relative;
-  overflow: hidden;
-  flex: none;
-}
-.cover .arcs { position: absolute; right: -28mm; top: -30mm; width: 120mm; opacity: 0.16; pointer-events: none; }
-.topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7mm; position: relative; }
-.wordmark { font-family: var(--display); font-weight: 700; font-size: 11pt; letter-spacing: 0.04em; }
-.wordmark span { font-weight: 400; color: var(--on-night-2); letter-spacing: 0.02em; margin-left: 2mm; font-size: 8.4pt; }
-.badge {
-  font-size: 7.4pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--on-night); border: 0.3mm solid rgba(255,255,255,0.28); border-radius: 99px; padding: 1mm 3mm;
-}
-.cover h1 {
-  font-family: var(--display);
-  font-size: 26pt; line-height: 1.05; letter-spacing: -0.022em; font-weight: 700;
-  margin: 0 0 5mm; max-width: 165mm; position: relative;
-}
-.cover h1 em { font-style: normal; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cover .lede { font-size: 10.8pt; line-height: 1.45; color: var(--on-night); max-width: 158mm; margin: 0 0 3mm; position: relative; }
-.cover .lede-2 { font-size: 9.4pt; line-height: 1.5; color: var(--on-night-2); max-width: 158mm; margin: 0; position: relative; }
+.cover { background: var(--night); color: var(--on-night); padding: 10mm var(--pad-x) 6mm; position: relative; flex: none; }
+.cover .arcs { display: none; }
+.topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8mm; }
+.wordmark { font-family: "Commissioner", var(--font); font-weight: 800; font-variation-settings: "FLAR" 100, "VOLM" 100; font-size: 14pt; line-height: 1; display: inline-flex; align-items: center; }
+.wordmark::before { content: ""; width: 7mm; height: 7mm; margin-inline-end: 1.6mm; background: url("aiflc-mark-on-dark.svg") center / contain no-repeat; }
+.wordmark span { font-family: var(--font); font-weight: 400; font-variation-settings: normal; color: var(--on-night-2); margin-inline-start: 3mm; font-size: 8.6pt; }
+.badge { font-size: 8.6pt; color: var(--on-night-2); }
+.cover h1 { font-family: var(--display); font-size: 27pt; line-height: 1.04; letter-spacing: -0.018em; font-weight: 400; margin: 0 0 5mm; max-width: 178mm; text-wrap: balance; }
+.cover h1 em { font-style: normal; }
+.cover .lede { font-size: 10.8pt; line-height: 1.45; max-width: 160mm; margin: 0 0 2.6mm; }
+.cover .lede-2 { font-size: 9.6pt; line-height: 1.48; color: var(--on-night-2); max-width: 160mm; margin: 0; }
 
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin-top: 6mm; position: relative; }
-.stat { background: rgba(255,255,255,0.06); border: 0.25mm solid rgba(255,255,255,0.10); border-radius: 3mm; padding: 3mm 3mm 2.6mm; }
-.stat .num { display: block; font-family: var(--display); font-size: 21pt; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-.stat .what { display: block; font-size: 7.4pt; color: var(--on-night-2); line-height: 1.32; margin-top: 1.6mm; }
+/* The figures: one ruled row, not tiles */
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; margin-top: 6mm; padding-top: 3.4mm; border-top: 0.3mm solid rgba(255, 255, 255, 0.35); }
+.stat .num { display: block; font-family: var(--display); font-size: 20pt; line-height: 1; color: var(--accent); }
+.stat .what { display: block; font-size: 8pt; color: var(--on-night-2); line-height: 1.34; margin-top: 1.4mm; }
 
 /* ---------- Body ---------- */
 .body { padding: 6mm var(--pad-x) 0; flex: 1 1 auto; display: flex; flex-direction: column; }
-.head { padding: 8mm var(--pad-x) 0; }
-.eyebrow { font-size: 7.6pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 2mm; }
-.eyebrow .dot { display: inline-block; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--brand); margin-right: 1.6mm; vertical-align: 0.2mm; }
-h2 { font-family: var(--display); font-size: 15pt; line-height: 1.15; letter-spacing: -0.012em; margin: 0 0 3.5mm; font-weight: 700; }
-h2.big { font-size: 19pt; letter-spacing: -0.018em; }
-h3 { font-size: 9.8pt; margin: 0 0 1mm; font-weight: 700; line-height: 1.25; }
+.head { padding: 7mm var(--pad-x) 0; }
+.eyebrow { font-size: 8.6pt; font-weight: 500; line-height: 1.3; color: var(--muted); margin: 0 0 1mm; }
+.eyebrow .dot { display: none; }
+h2 { font-family: var(--display); font-size: 16.5pt; line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 3.2mm; font-weight: 400; text-wrap: balance; }
+h2.big { font-size: 22pt; line-height: 1.06; letter-spacing: -0.018em; }
+h3 { font-size: 9.6pt; margin: 0 0 0.8mm; font-weight: 700; line-height: 1.25; }
 p { margin: 0 0 2.4mm; }
 .muted { color: var(--muted); }
 .small { font-size: 8.3pt; }
 a { color: var(--link); text-decoration: none; }
+:focus-visible { outline: 0.6mm solid currentColor; outline-offset: 0.6mm; }
 .section { margin-bottom: 4.5mm; }
 
-/* Before and after rows */
-.shift { display: grid; gap: 1.2mm; }
-.shift-head, .shift-row { display: grid; grid-template-columns: 23mm 1fr 4mm 1.3fr; align-items: center; gap: 2.2mm; }
-.shift-head { font-size: 7.2pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 3mm; }
-.shift-row { background: var(--tint); border-radius: 2.4mm; padding: 1.7mm 3mm; }
-.shift-row .k { font-weight: 700; font-size: 8.8pt; }
-.shift-row .was { color: var(--muted); font-size: 8.1pt; line-height: 1.32; }
-.shift-row .arrow { color: var(--ink); text-align: center; font-size: 11pt; }
-.shift-row .now { font-size: 8.3pt; line-height: 1.32; font-weight: 500; }
+/* Before and after: one ruled table; the column "With AIFLC" stands on its own ground */
+.shift { display: grid; border-bottom: 0.4mm solid var(--ink); }
+.shift-head, .shift-row { display: grid; grid-template-columns: 25mm 1fr 1.35fr; align-items: stretch; column-gap: 3mm; }
+.shift-head { font-size: 8.2pt; font-weight: 600; color: var(--ink-2); border-bottom: 0.4mm solid var(--ink); }
+.shift-head > :nth-child(3), .shift-row .arrow { display: none; }
+.shift-head > * { padding: 1mm 0; }
+.shift-row + .shift-row { border-top: 0.25mm solid var(--line); }
+.shift-row > * { padding: 1.55mm 0; }
+.shift-row .k { font-weight: 700; font-size: 9.2pt; line-height: 1.3; }
+.shift-row .was { color: var(--ink-2); font-size: 8.6pt; line-height: 1.32; }
+.shift-row .now { font-size: 8.7pt; line-height: 1.32; font-weight: 500; }
+.shift-head > :last-child, .shift-row .now { background: var(--tint); padding-inline: 3mm; }
 
 /* Cards */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-.card { background: var(--tint); border-radius: 3mm; padding: 3.4mm 3.6mm; break-inside: avoid; position: relative; }
-.card .tag { display: block; font-size: 7pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4mm; }
-.card .tag b { display: inline-block; min-width: 4.6mm; height: 4.6mm; line-height: 4.6mm; border-radius: 1.2mm; background: var(--ink); color: #fff; text-align: center; font-size: 7pt; margin-right: 1.6mm; letter-spacing: 0; }
+.card { border-top: 0.4mm solid var(--ink); padding: 2.4mm 0 0; break-inside: avoid; position: relative; }
+.card .tag { display: block; font-size: 8pt; font-weight: 500; line-height: 1.3; color: var(--muted); margin-bottom: 0.6mm; }
+.card .tag b { font-family: var(--display); font-weight: 400; font-size: 13pt; line-height: 1; color: var(--ink); margin-inline-end: 1.6mm; }
 .card h3 { font-size: 9.6pt; }
-.card p { margin: 0; font-size: 8.4pt; line-height: 1.4; color: var(--ink-2); }
-.card.line { background: #fff; border: 0.3mm solid var(--line); }
-.card.dark { background: var(--night); color: var(--on-night); }
+.card p { margin: 0; font-size: 8.7pt; line-height: 1.38; color: var(--ink-2); }
+.card.line { border-top: 0.25mm solid var(--line); }
+/* The closing invitation: the one plum block on side 2 */
+.card.dark { background: var(--night); color: var(--on-night); border: 0; padding: 3.4mm 3.6mm; }
+.card.dark > h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; font-size: 15pt !important; }
 .card.dark p { color: var(--on-night-2); }
 .card.dark .tag { color: var(--on-night-2); }
 
 /* Callout */
-.callout { position: relative; background: var(--tint); border-radius: 3mm; padding: 3.6mm 4.2mm 3.6mm 6mm; margin: 0 0 3mm; overflow: hidden; }
-.callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.4mm; background: var(--brand); }
+.callout { background: var(--tint); padding: 3.4mm 4.2mm; margin: 0 0 3mm; }
 .callout h3 { margin-bottom: 1.6mm; }
 .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
 
@@ -140,31 +141,45 @@ ul.tight { margin: 0 0 2.4mm; padding-left: 4.2mm; }
 ul.tight li { margin-bottom: 1.1mm; }
 ul.checks { list-style: none; margin: 0; padding: 0; }
 ul.checks li { position: relative; padding-left: 5mm; margin-bottom: 1.3mm; font-size: 8.4pt; }
-ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--brand); }
+ul.checks li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.3mm; width: 2.2mm; height: 0.5mm; margin-top: 1.1mm; background: var(--ink); }
 
 /* Figures */
 .figure { margin: 0 0 3mm; }
+/* Diagrams keep the colours their pages give the fields; the neutral shapes take this stylesheet's ink, plum and lilac */
+.sheet svg text { font-family: var(--font) !important; letter-spacing: 0 !important; }
+.sheet svg rect { rx: 0; }
+.sheet svg :is([fill="#111318"], [fill="#0e1016"]) { fill: var(--night); }
+.sheet svg [stroke="#111318"] { stroke: var(--night); }
+.sheet svg :is([fill="#f4f5f8"], [fill="#eceef3"]) { fill: var(--tint); }
+.sheet svg [fill="#2f5d8a"] { fill: var(--process); }
+.sheet svg [stroke="#2f5d8a"] { stroke: var(--process); }
+.sheet svg :is([stroke="#e3e5ea"], [stroke="#d4d7de"]) { stroke: var(--line); }
+.sheet svg [fill^="url(#brand"] { fill: var(--night); }
+.sheet svg [stroke="url(#arcg)"] { stroke: var(--night); }
 .figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
 .figure.narrow svg { width: 88%; }
 .caption { font-size: 7.8pt; color: var(--muted); margin-top: 1.6mm; }
 
 /* Numbered flow */
 .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 0 5mm; counter-reset: f; }
-.flow .f { position: relative; padding: 0 3mm 0 0; }
-.flow .f::before { counter-increment: f; content: "0" counter(f); display: block; font-family: var(--display); font-size: 17pt; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1mm; }
-.flow .f::after { content: ""; position: absolute; left: 11mm; right: 3mm; top: 3.6mm; height: 0.4mm; background: var(--line); }
-.flow .f:last-child::after { display: none; }
+.flow .f { padding-inline-end: 4mm; }
+.flow .f::before { counter-increment: f; content: counter(f); display: grid; place-items: center; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--night); color: #fff; font-size: 9pt; font-weight: 700; margin-bottom: 1.6mm; }
 .flow .f h3 { font-size: 9.2pt; }
 .flow .f p { font-size: 8.2pt; margin: 0; color: var(--ink-2); line-height: 1.38; }
 
 /* Small pieces */
 .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; }
 .pills { display: flex; flex-wrap: wrap; gap: 1.4mm; }
-.pill { font-size: 7.8pt; font-weight: 600; padding: 0.7mm 2.4mm; border-radius: 99px; background: var(--tint-2); color: var(--ink); }
-.fam { display: inline-block; padding: 0.6mm 2.2mm; border-radius: 99px; color: #fff; font-size: 7.6pt; font-weight: 600; margin: 0 1mm 1.2mm 0; }
+.pill { font-size: 7.8pt; font-weight: 500; padding: 0.7mm 2mm; border: 0.25mm solid var(--muted); color: var(--ink); }
+.fam { display: inline-block; padding: 0.6mm 2mm; color: #fff; font-size: 7.6pt; font-weight: 600; margin: 0 1mm 1.2mm 0; }
 .fam.s { background: var(--strategy); }
 .fam.a { background: var(--architecture); }
 .fam.p { background: var(--product); }
+.fam.o { background: var(--process); }
+/* "What you can hold at the end": compact cards, since the process and organisation fields joined those grids (2026-12-22). */
+.hold .card.line { padding: 1.8mm 3.2mm; }
+.hold .card.line .fam { margin-bottom: 0.8mm; }
+.hold .card.line p { font-size: 7.9pt; line-height: 1.34; }
 .fam.d { background: none; color: var(--designed); border: 0.3mm dashed var(--designed); }
 .kv { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
 .kv td { padding: 1.5mm 0; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
@@ -174,8 +189,9 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 /* ---------- Footer, on every sheet ---------- */
 .foot { margin-top: auto; padding: 4mm var(--pad-x) 8mm; flex: none; }
 .views { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1mm; margin-bottom: 3mm; }
-.views span, .views a { font-size: 6.2pt; font-weight: 600; color: var(--muted); border-top: 0.6mm solid var(--line); padding-top: 1.2mm; letter-spacing: 0.02em; }
-.views span.on, .views a.on { color: var(--ink); border-image: var(--brand) 1; border-top-width: 0.8mm; border-top-style: solid; }
+.views span, .views a { font-size: 6.4pt; font-weight: 500; color: var(--muted); border-top: 0.6mm solid var(--line); padding-top: 1.2mm; }
+.views span.on, .views a.on { color: var(--ink); border-top-color: var(--ink); }
+.views b { margin-inline-end: 0.3em; }
 .sigline { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; font-size: 7.2pt; color: var(--muted); }
 .sigline a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.5mm; }
 .sigline .page { white-space: nowrap; }
@@ -186,19 +202,19 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 .nav {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; gap: 2.4mm 4mm; flex-wrap: wrap;
-  padding: 2.2mm 6mm; background: rgba(14, 16, 22, 0.94);
-  backdrop-filter: saturate(140%) blur(6px); -webkit-backdrop-filter: saturate(140%) blur(6px);
-  border-bottom: 0.6mm solid transparent; border-image: var(--brand) 1;
+  padding: 2.2mm 6mm; background: var(--night);
   font-family: var(--font); font-size: 10pt;
 }
 .nav a { color: var(--on-night-2); text-decoration: none; }
 .nav a:hover, .nav a:focus-visible { color: var(--on-night); }
-.nav .nav-home { font-size: 11pt; font-family: var(--display); font-weight: 700; color: var(--on-night); letter-spacing: 0.03em; white-space: nowrap; }
-.nav .nav-home span { font-weight: 400; color: var(--on-night-2); margin-left: 1.6mm; }
+.nav .nav-home { font-size: 15pt; line-height: 1; font-family: "Commissioner", var(--font); font-weight: 800; font-variation-settings: "FLAR" 100, "VOLM" 100; color: var(--on-night); white-space: nowrap; display: inline-flex; align-items: center; }
+.nav .nav-home::before { content: ""; width: 8mm; height: 8mm; margin-inline-end: 1.6mm; background: url("aiflc-mark-on-dark.svg") center / contain no-repeat; }
+.nav .nav-home span { font-family: var(--font); font-size: 10.5pt; font-weight: 400; font-variation-settings: normal; color: var(--on-night-2); margin-inline-start: 2.4mm; }
 .nav .nav-views { display: flex; gap: 0.8mm; flex-wrap: wrap; align-items: center; margin: 0 auto; }
-.nav .nav-views a { padding: 1.7mm 3mm; line-height: 1.4; border-radius: 99px; white-space: nowrap; transition: background-color .12s ease, color .12s ease; }
-.nav .nav-views a:hover { background: rgba(255, 255, 255, 0.07); }
-.nav .nav-views a[aria-current="page"] { background: rgba(255, 255, 255, 0.17); color: var(--on-night); font-weight: 600; }
+.nav .nav-views a { padding: 1.7mm 2.4mm; line-height: 1.4; white-space: nowrap; }
+.nav .nav-views b { font-weight: 400; margin-inline-end: 0.4em; }
+.nav .nav-views a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.nav .nav-views a[aria-current="page"] { color: var(--on-night); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 /* Brochure numbers (2026-12-10, owner: the numbers on the navigators are not usual; said first of the Persian pages, then applied to these).
    No page shows a brochure's number: the two navigation bars, the home page's cards and the cover badges name a brochure by its title alone.
    The number stays in the file name. */
@@ -207,14 +223,14 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 .nav .nav-views a:nth-child(2), .nav .nav-views a:nth-child(8) { margin-inline-start: 3.6mm; position: relative; }
 .nav .nav-views a:nth-child(2)::before, .nav .nav-views a:nth-child(8)::before { content: ""; position: absolute; inset-inline-start: -2.4mm; top: 24%; bottom: 24%; width: 0.3mm; background: rgba(255, 255, 255, 0.24); }
 .nav .nav-step { display: flex; gap: 2mm; white-space: nowrap; }
-.nav .nav-step a, .nav .nav-step span { padding: 1.5mm 3.2mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; transition: background-color .12s ease, border-color .12s ease; }
+.nav .nav-step a, .nav .nav-step span { padding: 1.5mm 3.2mm; border: 0.3mm solid rgba(255, 255, 255, 0.4); border-radius: 1.2mm; transition: background-color .12s ease, border-color .12s ease; }
 .nav .nav-step a:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.42); }
 .nav .nav-step span { color: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.10); }
 .nav a:focus-visible, .view-switch button:focus-visible { outline: 0.55mm solid rgba(255, 255, 255, 0.75); outline-offset: 0.5mm; }
 @media print { .nav { display: none !important; } }
-/* A window too narrow for the fifteen titles beside the brand and the buttons: the titles take a row of their own below them, one line that
+/* A window too narrow for the sixteen titles (1880 px since 2026-12-26, measured with the new typeface; 1380 px since 2026-12-20, brochure 16; 1260 px before) beside the brand and the buttons: the titles take a row of their own below them, one line that
    scrolls sideways (assets/nav.js brings the open brochure into view), never a wrapped row with one title left alone on the second line. */
-@media (max-width: 1260px) {
+@media (max-width: 1880px) {
   .nav .nav-views { order: 3; width: 100%; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav .nav-views::-webkit-scrollbar { display: none; }
   .nav .nav-views a { flex: 0 0 auto; }
@@ -225,19 +241,71 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
    by default, and a width the reader chose earlier in this browser still applies. */
 @media (max-width: 560px) { .nav .view-switch { display: none; } }
 
-/* ---------- Index page (screen only) ---------- */
-.index-wrap { max-width: 260mm; margin: 0 auto; padding: 12mm 8mm 16mm; }
-.index-hero { background: radial-gradient(120% 140% at 100% 0%, #222634 0%, var(--night) 55%); color: var(--on-night); border-radius: 5mm; padding: 12mm 12mm 10mm; margin-bottom: 8mm; position: relative; overflow: hidden; }
-.index-hero h1 { font-family: var(--display); font-size: 28pt; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 4mm; }
-.index-hero h1 em { font-style: normal; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.index-hero p { color: var(--on-night-2); font-size: 11pt; max-width: 170mm; margin: 0; }
-.index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72mm, 1fr)); gap: 5mm; }
-.index-card { display: block; background: #fff; border-radius: 4mm; padding: 6mm; text-decoration: none; color: var(--ink); box-shadow: 0 2px 12px rgba(14, 16, 22, 0.08); border-top: 1.2mm solid transparent; border-image: var(--brand) 1; transition: transform .15s ease, box-shadow .15s ease; }
-.index-card:hover, .index-card:focus-visible { transform: translateY(-1mm); box-shadow: 0 8px 24px rgba(14, 16, 22, 0.14); }
-.index-card h2 { font-size: 13pt; margin: 0 0 2mm; }
-.index-card p { font-size: 9.6pt; color: var(--ink-2); margin: 0; }
-.index-foot { margin-top: 10mm; font-size: 8.4pt; color: var(--muted); display: flex; justify-content: space-between; gap: 6mm; flex-wrap: wrap; }
-.index-foot a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
+/* ---------- Home pages (screen only): paper on a lilac desk ----------
+   The plain grid of cards serves the scenarios' and the Persian home pages. The brochures' own home page groups its
+   cards in three steps: the sheet to start with, the six situations, and the nine views. */
+.index-wrap { max-width: 260mm; margin: 0 auto; padding: 14mm 8mm 16mm; }
+.index-hero { margin-bottom: 11mm; }
+.index-hero .eyebrow { font-size: 10pt; color: var(--ink-2) !important; margin-bottom: 2mm; }
+.index-hero h1 { font-family: var(--display); font-weight: 400; font-size: 34pt; line-height: 1.03; letter-spacing: -0.02em; margin: 0 0 5mm; max-width: 200mm; text-wrap: balance; }
+.index-hero h1 em { font-style: normal; }
+.index-hero p { color: var(--ink-2); font-size: 11pt; line-height: 1.5; max-width: 160mm; margin: 0; }
+.index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(72mm, 100%), 1fr)); gap: 5mm; }
+.index-card { display: block; background: #fff; color: var(--ink); padding: 5mm 5.5mm 6mm; text-decoration: none; box-shadow: 0 1px 2px rgba(50, 20, 80, 0.10); }
+.index-card .n { display: block; font-size: 9pt; color: var(--muted); margin-bottom: 0.6mm; }
+.index-card h2 { font-size: 15pt; margin: 0 0 2mm; }
+.index-card p { font-size: 9.8pt; color: var(--ink-2); margin: 0; }
+.index-card:hover h2, .index-card:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 0.35mm; text-underline-offset: 0.16em; }
+.index-foot { margin-top: 10mm; font-size: 8.8pt; color: var(--ink-2); display: flex; justify-content: space-between; gap: 2mm 6mm; flex-wrap: wrap; }
+.index-foot span { overflow-wrap: anywhere; }
+.index-foot a { color: inherit; text-decoration: underline; }
+
+/* The brochures' home page. A sheet is drawn as a brochure is: a plum cover that says the reader's situation, and
+   white paper under it that says what the piece gives them. */
+.home .index-hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 8mm 14mm; align-items: center; margin-bottom: 16mm; }
+.home .index-hero h1 { font-size: 40pt; line-height: 1; }
+.home-sheet { display: flex; flex-direction: column; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 2mm 6mm rgba(50, 20, 80, 0.14); transition: transform .16s ease, box-shadow .16s ease; }
+.home-sheet .front { display: flex; flex-direction: column; background: var(--night); color: var(--on-night); padding: 5mm 5.5mm 6mm; flex: 1 1 auto; }
+.home-sheet .who { font-family: var(--font); font-size: 9.6pt; font-weight: 500; letter-spacing: 0; line-height: 1.3; color: var(--on-night-2); margin: 0 0 7mm; }
+.home-sheet .say { font-family: var(--display); font-size: 18pt; line-height: 1.12; letter-spacing: -0.014em; text-wrap: balance; color: var(--on-night); margin: auto 0 0; }
+.home-sheet .get { font-size: 10pt; line-height: 1.45; color: var(--ink-2); margin: 0; padding: 4mm 5.5mm 5mm; }
+.home-sheet:hover, .home-sheet:focus-visible { transform: translateY(-1mm); box-shadow: 0 3mm 9mm rgba(50, 20, 80, 0.22); }
+.home-sheet:hover .say, .home-sheet:focus-visible .say { text-decoration: underline; text-decoration-thickness: 0.3mm; text-underline-offset: 0.14em; }
+.home-sheet:focus-visible { outline: 0.8mm solid var(--ink); outline-offset: 1mm; }
+/* The sheet to start with is the only one marked in the accent */
+.home-sheet.start .front { padding: 7mm 7mm 8mm; }
+.home-sheet.start .who { color: var(--accent); margin-bottom: 9mm; }
+.home-sheet.start .say { font-size: 25pt; line-height: 1.06; }
+.home-sheet.start .get { padding: 5mm 7mm 6.5mm; font-size: 10.4pt; }
+
+.home-title { font-size: 24pt; line-height: 1.06; letter-spacing: -0.018em; margin: 0 0 6mm; }
+.home-six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6mm; }
+/* Covers and papers line up along each row, however many lines a situation takes */
+.home-six .home-sheet { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+
+/* The nine views: a white band across the window, quieter than the sheets above it */
+.home-views { margin-top: 18mm; padding: 14mm 0 15mm; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.home-nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9mm 8mm; }
+.home-view { display: block; color: var(--ink); text-decoration: none; border-top: 0.4mm solid var(--ink); padding-top: 3mm; }
+.home-view h3 { font-family: var(--display); font-weight: 400; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 1.6mm; }
+.home-view p { font-size: 10pt; line-height: 1.48; color: var(--ink-2); margin: 0; }
+.home-view:hover h3, .home-view:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 0.35mm; text-underline-offset: 0.16em; }
+
+/* The home page's wrapper is laid out narrower than the window when the text size is raised, so these follow its own width */
+.home { container-type: inline-size; }
+@container (max-width: 205mm) {
+  .home .index-hero { grid-template-columns: 1fr; }
+  .home-six, .home-nine { grid-template-columns: 1fr 1fr; }
+}
+@container (max-width: 125mm) {
+  .home-six, .home-nine { grid-template-columns: 1fr; }
+  .home-six { gap: 5mm; }
+  .home-nine { gap: 6mm; }
+  .home .index-hero h1 { font-size: 29pt; }
+}
+@media (max-width: 760px) { .index-hero h1 { font-size: 27pt; } }
+@media (prefers-reduced-motion: reduce) { .home-sheet { transition: none; } .home-sheet:hover, .home-sheet:focus-visible { transform: none; } }
+
 /* ---------- Two widths on screen ----------
    On screen each sheet opens full width by default: it spans the window, less a margin, and its height follows its
    content, while its text blocks keep their own maximum widths. "Page width" (data-width="page" on the root, set by
@@ -246,12 +314,14 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 @media screen {
   html:not([data-width="page"]) .sheet { width: auto; height: auto; margin: 10mm 16px; }
   html:not([data-width="page"]) .index-wrap { max-width: none; }
+  /* The brochures' home page stops growing where its sheets would become wider than a page is read */
+  html:not([data-width="page"]) .index-wrap.home { max-width: 330mm; }
   /* Prose keeps its reading length in full width, as the AIFLC Catalogue's does: a paragraph
      in a sheet's body is capped at 180 mm, about the catalogue's 40em; boxes and grids still span the sheet. */
   html:not([data-width="page"]) .sheet .body p { max-width: 180mm; }
 }
-.view-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; white-space: nowrap; }
-.view-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 99px; padding: 1.2mm 2.8mm; cursor: pointer; }
+.view-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.4); border-radius: 1.2mm; white-space: nowrap; }
+.view-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 0.8mm; padding: 1.2mm 2.8mm; cursor: pointer; }
 .view-switch button:hover, .view-switch button:focus-visible { color: var(--on-night); }
 .view-switch button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.12); color: var(--on-night); }
 .view-switch.floating { position: fixed; top: 8px; right: 8px; z-index: 20; background: var(--night); font-family: var(--font); font-size: 9.5pt; }
@@ -269,8 +339,8 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
   html[data-zoom="175"] .sheet, html[data-zoom="175"] .index-wrap { zoom: 1.75; }
   html[data-zoom="200"] .sheet, html[data-zoom="200"] .index-wrap { zoom: 2; }
 }
-.zoom-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.22); border-radius: 99px; white-space: nowrap; }
-.zoom-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 99px; padding: 1.2mm 2.8mm; cursor: pointer; }
+.zoom-switch { display: inline-flex; gap: 0.5mm; padding: 0.5mm; border: 0.3mm solid rgba(255, 255, 255, 0.4); border-radius: 1.2mm; white-space: nowrap; }
+.zoom-switch button { font: inherit; color: var(--on-night-2); background: none; border: 0; border-radius: 0.8mm; padding: 1.2mm 2.8mm; cursor: pointer; }
 .zoom-switch button:hover, .zoom-switch button:focus-visible { color: var(--on-night); }
 .zoom-switch button:focus-visible { outline: 0.55mm solid rgba(255, 255, 255, 0.75); outline-offset: 0.5mm; }
 .zoom-switch button[data-zoom-act="reset"] { min-width: 13mm; text-align: center; font-variant-numeric: tabular-nums; }
@@ -287,3 +357,57 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; wid
 }
 @media (max-width: 560px) { .zoom-switch { display: none; } }
 @media print { .zoom-switch { display: none !important; } }
+
+/* ---------- Pieces with styles of their own (08 to 14) ----------
+   Those pages carry a small <style> block for one table or figure. These rules bring them into the same look without
+   opening the pages; the second class in each selector is there to win over the page's own rule. */
+.sheet .mtab { border-spacing: 0; font-size: 6.9pt; }
+.sheet .mtab th { letter-spacing: 0; text-transform: none; font-size: 7.4pt; font-weight: 600; color: var(--ink-2); padding: 0 2mm 0.6mm 0; border-bottom: 0.4mm solid var(--ink); }
+.sheet .mtab td, .sheet .mtab td:first-child, .sheet .mtab td:last-child { background: none; border-radius: 0; border-bottom: 0.25mm solid var(--line); padding-inline: 0 2mm; }
+.sheet .figure.narrow svg:has(.nd) { width: 65%; } /* 11: the network drawing, a little smaller so side 2 keeps its footer */
+.sheet .lvl { font-size: 7.4pt; font-weight: 600; letter-spacing: 0; text-transform: none; border-radius: 0; background: var(--night); }
+
+/* ---------- A phone, full width: one column, readable type. Page width and print keep the A4 sheet ---------- */
+@media screen and (max-width: 560px) {
+  html:not([data-width="page"]) { --pad-x: 5mm; }
+  html:not([data-width="page"]) .sheet { margin: 3mm 0; font-size: 12pt; box-shadow: none; }
+  html:not([data-width="page"]) .sheet :is(p, li, .was, .now, .k, .what, .lede, .lede-2, .kv, .card p, .shift-head) { font-size: 12pt; line-height: 1.45; }
+  html:not([data-width="page"]) .sheet :is(h3, .card h3, .flow .f h3) { font-size: 12.5pt; }
+  html:not([data-width="page"]) .sheet :is(.eyebrow, .tag, .badge, .caption, .caption *, .fam, .pill, .sigline) { font-size: 10.5pt; }
+  html:not([data-width="page"]) .topline { flex-wrap: wrap; gap: 2mm 4mm; }
+  html:not([data-width="page"]) .wordmark { white-space: nowrap; font-size: 16pt; }
+  html:not([data-width="page"]) .wordmark::before { flex: none; }
+  html:not([data-width="page"]) .cover h1 { font-size: 25pt; }
+  html:not([data-width="page"]) .sheet h2, html:not([data-width="page"]) .sheet h2.big { font-size: 20pt; }
+  html:not([data-width="page"]) .sheet .stats { grid-template-columns: 1fr 1fr !important; }
+  html:not([data-width="page"]) .sheet :is(.grid-2, .grid-3, .grid-4, .flow, .s1-close) { grid-template-columns: 1fr !important; gap: 4mm !important; }
+  /* before and after: the topic, then today, then with AIFLC, one under the other */
+  html:not([data-width="page"]) .shift-head { display: flex; gap: 3mm; border: 0; padding-bottom: 2mm; }
+  html:not([data-width="page"]) .shift-head > :first-child { display: none; }
+  html:not([data-width="page"]) .shift { border-top: 0.4mm solid var(--ink); }
+  html:not([data-width="page"]) .shift-row { grid-template-columns: 1fr; padding: 3mm 0; row-gap: 1mm; }
+  html:not([data-width="page"]) .shift-row > * { padding-block: 0; }
+  html:not([data-width="page"]) .shift-row .now { padding: 2mm 3mm; }
+  /* drawings and wide tables keep their size and scroll sideways inside their own box */
+  html:not([data-width="page"]) .sheet .figure { overflow-x: auto; }
+  html:not([data-width="page"]) .sheet .figure svg { width: 150mm; max-width: none; }
+  html:not([data-width="page"]) .sheet .mtab { display: block; overflow-x: auto; font-size: 9pt; }
+  html:not([data-width="page"]) .kv td:first-child { width: 38% !important; }
+  html:not([data-width="page"]) .views { display: flex; flex-wrap: wrap; gap: 2mm 4mm; }
+  html:not([data-width="page"]) .views :is(a, span) { font-size: 10.5pt; }
+  html:not([data-width="page"]) .sigline { flex-direction: column; align-items: flex-start; gap: 2mm; overflow-wrap: anywhere; }
+  .index-wrap { padding: 9mm 5mm 12mm; }
+  .index-card p, .home-sheet .get, .home-sheet.start .get, .home-view p { font-size: 12pt; }
+  .home-sheet .who { font-size: 11pt; }
+  .index-foot { font-size: 10.5pt; }
+}
+
+/* ---------- Persian pages: fa/assets/brochure-fa.css sets their type; these lines fit its spacing to the new boxes ---------- */
+html[dir="rtl"] .cover h1 { font-size: 22pt; line-height: 1.34; }
+html[dir="rtl"] h2.big { font-size: 18pt; }
+html[dir="rtl"] .stat { padding: 0; }
+html[dir="rtl"] .shift-row { padding: 0; }
+html[dir="rtl"] .shift-row > * { padding-block: 1.1mm; }
+html[dir="rtl"] .card { padding-top: 1.8mm; }
+html[dir="rtl"] .card.dark > h3 { font-size: 13.5pt !important; font-weight: 700; line-height: 1.4; }
+html[dir="rtl"] .flow .f::before { line-height: 1; margin-bottom: 1.2mm; }

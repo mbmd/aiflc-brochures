@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="256" height="256" role="img" aria-label="AIFLC">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="3.6">
+      <path stroke="#8e44ad" d="M6.82 10.91A10.5 10.5 0 0 1 14.00 5.69"/>
+      <path stroke="#1f7a6d" d="M18.00 5.69A10.5 10.5 0 0 1 25.18 10.91"/>
+      <path stroke="#2f5d8a" d="M26.42 14.72A10.5 10.5 0 0 1 23.68 23.16"/>
+      <path stroke="#b4531f" d="M20.44 25.52A10.5 10.5 0 0 1 11.56 25.52"/>
+      <path stroke="#6e7a1e" d="M8.32 23.16A10.5 10.5 0 0 1 5.58 14.72"/>
+    </g>
+    <path stroke="#f5f6f8" stroke-width="2.6" d="M11.6 16.3l3.1 3.1 5.9-6.4"/>
+  </g>
+</svg>
